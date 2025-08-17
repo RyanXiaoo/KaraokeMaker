@@ -1,0 +1,15 @@
+# Core Flask dependencies
+flask>=3.1.0
+flask-cors>=6.0.0
+werkzeug>=3.1.0
+
+# Ultimate Vocal Remover and AI dependencies
+audio-separator[cpu]>=0.36.0
+
+# Python 3.11+ compatibility
+# Note: Use pyenv to set Python 3.11+ for UVR compatibility
+
+# Audio processing handled by UVR models:
+# - MDX-Net (vocals_mel_band_roformer.ckpt) - SDR 12.6
+# - VR Architecture (1_HP-UVR.pth) - SDR 13.7  
+# - Roformer models for state-of-the-art separation 
