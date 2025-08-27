@@ -213,7 +213,7 @@ function FormPage() {
                                 children: "Song:"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 213,
+                                lineNumber: 214,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -225,13 +225,13 @@ function FormPage() {
                                 placeholder: "Enter song name"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 216,
+                                lineNumber: 217,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 212,
+                        lineNumber: 213,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -243,7 +243,7 @@ function FormPage() {
                                 children: "Artist:"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 228,
+                                lineNumber: 229,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -255,13 +255,13 @@ function FormPage() {
                                 placeholder: "Enter artist name"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 231,
+                                lineNumber: 232,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 227,
+                        lineNumber: 228,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -272,7 +272,7 @@ function FormPage() {
                                 children: "Volume:"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 243,
+                                lineNumber: 244,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -288,130 +288,130 @@ function FormPage() {
                                         children: vol.charAt(0).toUpperCase() + vol.slice(1)
                                     }, vol, false, {
                                         fileName: "[project]/app/form/page.tsx",
-                                        lineNumber: 246,
+                                        lineNumber: 247,
                                         columnNumber: 17
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 244,
+                                lineNumber: 245,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 242,
+                        lineNumber: 243,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "mb-8",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                ref: dropZoneRef,
-                                className: "border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all duration-200 ".concat(fileInfo ? 'border-green-300 bg-green-50' : 'border-gray-300'),
-                                onDrop: handleDrop,
-                                onDragOver: handleDragOver,
-                                onDragLeave: handleDragLeave,
-                                onClick: ()=>{
-                                    var _fileInputRef_current;
-                                    return (_fileInputRef_current = fileInputRef.current) === null || _fileInputRef_current === void 0 ? void 0 : _fileInputRef_current.click();
-                                },
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "text-gray-600 text-lg",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            ref: dropZoneRef,
+                            className: "relative border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all duration-200 min-h-[160px] flex flex-col justify-center ".concat(fileInfo ? 'border-green-300 bg-green-50' : 'border-gray-300'),
+                            onDrop: handleDrop,
+                            onDragOver: handleDragOver,
+                            onDragLeave: handleDragLeave,
+                            onClick: ()=>{
+                                var _fileInputRef_current;
+                                return (_fileInputRef_current = fileInputRef.current) === null || _fileInputRef_current === void 0 ? void 0 : _fileInputRef_current.click();
+                            },
+                            children: [
+                                fileInfo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: (e)=>{
+                                        e.stopPropagation();
+                                        removeFile();
+                                    },
+                                    className: "absolute top-3 right-3 text-red-500 hover:text-red-700 font-bold text-2xl w-8 h-8 flex items-center justify-center hover:bg-red-100 rounded-full transition-colors duration-200 z-10",
+                                    children: "×"
+                                }, void 0, false, {
+                                    fileName: "[project]/app/form/page.tsx",
+                                    lineNumber: 277,
+                                    columnNumber: 17
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "text-gray-600 text-lg",
+                                    children: fileInfo ? /* File Info Display */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "text-center",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                children: fileInfo ? "File selected: ".concat(fileInfo.name) : 'Drag and Drop file here or '
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "font-medium text-green-800 text-lg",
+                                                children: fileInfo.name
                                             }, void 0, false, {
                                                 fileName: "[project]/app/form/page.tsx",
-                                                lineNumber: 275,
-                                                columnNumber: 17
+                                                lineNumber: 293,
+                                                columnNumber: 21
                                             }, this),
-                                            !fileInfo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                type: "button",
-                                                className: "bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors duration-200",
-                                                children: "Browse"
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "text-sm text-green-600",
+                                                children: formatFileSize(fileInfo.size)
                                             }, void 0, false, {
                                                 fileName: "[project]/app/form/page.tsx",
-                                                lineNumber: 277,
-                                                columnNumber: 19
+                                                lineNumber: 294,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                className: "text-xs text-gray-500 mt-1",
+                                                children: "Click to change file"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/form/page.tsx",
+                                                lineNumber: 295,
+                                                columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/app/form/page.tsx",
-                                        lineNumber: 274,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
-                                        ref: fileInputRef,
-                                        type: "file",
-                                        accept: ".mp3,.wav,.flac,.m4a,.aac,.ogg",
-                                        className: "hidden",
-                                        onChange: handleFileInputChange
-                                    }, void 0, false, {
-                                        fileName: "[project]/app/form/page.tsx",
-                                        lineNumber: 283,
-                                        columnNumber: 15
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 264,
-                                columnNumber: 13
-                            }, this),
-                            fileInfo && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "mt-4 p-4 bg-green-50 border border-green-200 rounded-lg",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex items-center justify-between",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "font-medium text-green-800",
-                                                    children: fileInfo.name
-                                                }, void 0, false, {
-                                                    fileName: "[project]/app/form/page.tsx",
-                                                    lineNumber: 297,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "text-sm text-green-600",
-                                                    children: formatFileSize(fileInfo.size)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/app/form/page.tsx",
-                                                    lineNumber: 298,
-                                                    columnNumber: 21
-                                                }, this)
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/app/form/page.tsx",
-                                            lineNumber: 296,
-                                            columnNumber: 19
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "button",
-                                            onClick: removeFile,
-                                            className: "text-red-500 hover:text-red-700 font-bold text-xl",
-                                            children: "×"
-                                        }, void 0, false, {
-                                            fileName: "[project]/app/form/page.tsx",
-                                            lineNumber: 300,
-                                            columnNumber: 19
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
+                                        lineNumber: 292,
+                                        columnNumber: 19
+                                    }, this) : /* Default upload prompt */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                children: "Drag and Drop file here or "
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/form/page.tsx",
+                                                lineNumber: 300,
+                                                columnNumber: 21
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                type: "button",
+                                                onClick: (e)=>{
+                                                    var _fileInputRef_current;
+                                                    e.stopPropagation();
+                                                    (_fileInputRef_current = fileInputRef.current) === null || _fileInputRef_current === void 0 ? void 0 : _fileInputRef_current.click();
+                                                },
+                                                className: "bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors duration-200",
+                                                children: "Browse"
+                                            }, void 0, false, {
+                                                fileName: "[project]/app/form/page.tsx",
+                                                lineNumber: 301,
+                                                columnNumber: 21
+                                            }, this)
+                                        ]
+                                    }, void 0, true)
+                                }, void 0, false, {
                                     fileName: "[project]/app/form/page.tsx",
-                                    lineNumber: 295,
-                                    columnNumber: 17
+                                    lineNumber: 289,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                    ref: fileInputRef,
+                                    type: "file",
+                                    accept: ".mp3,.wav,.flac,.m4a,.aac,.ogg",
+                                    className: "hidden",
+                                    onChange: handleFileInputChange
+                                }, void 0, false, {
+                                    fileName: "[project]/app/form/page.tsx",
+                                    lineNumber: 314,
+                                    columnNumber: 15
                                 }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 294,
-                                columnNumber: 15
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/app/form/page.tsx",
+                            lineNumber: 265,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 263,
+                        lineNumber: 264,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -425,7 +425,7 @@ function FormPage() {
                                 children: status === 'processing' ? 'Creating...' : 'Create'
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 314,
+                                lineNumber: 326,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -436,18 +436,18 @@ function FormPage() {
                                     children: "Return home"
                                 }, void 0, false, {
                                     fileName: "[project]/app/form/page.tsx",
-                                    lineNumber: 324,
+                                    lineNumber: 336,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 323,
+                                lineNumber: 335,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 313,
+                        lineNumber: 325,
                         columnNumber: 11
                     }, this),
                     status === 'processing' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -459,7 +459,7 @@ function FormPage() {
                                     className: "animate-spin rounded-full h-6 w-6 border-b-2 border-blue-500 mr-3"
                                 }, void 0, false, {
                                     fileName: "[project]/app/form/page.tsx",
-                                    lineNumber: 337,
+                                    lineNumber: 349,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -469,7 +469,7 @@ function FormPage() {
                                             children: "Processing your audio..."
                                         }, void 0, false, {
                                             fileName: "[project]/app/form/page.tsx",
-                                            lineNumber: 339,
+                                            lineNumber: 351,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -477,24 +477,24 @@ function FormPage() {
                                             children: "This may take a few minutes"
                                         }, void 0, false, {
                                             fileName: "[project]/app/form/page.tsx",
-                                            lineNumber: 340,
+                                            lineNumber: 352,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/app/form/page.tsx",
-                                    lineNumber: 338,
+                                    lineNumber: 350,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/app/form/page.tsx",
-                            lineNumber: 336,
+                            lineNumber: 348,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 335,
+                        lineNumber: 347,
                         columnNumber: 13
                     }, this),
                     status === 'success' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -505,7 +505,7 @@ function FormPage() {
                                 children: "✅ Karaoke created successfully!"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 349,
+                                lineNumber: 361,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -517,7 +517,7 @@ function FormPage() {
                                         children: "Download Instrumental Track"
                                     }, void 0, false, {
                                         fileName: "[project]/app/form/page.tsx",
-                                        lineNumber: 351,
+                                        lineNumber: 363,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -526,19 +526,19 @@ function FormPage() {
                                         children: "Download Vocals Track"
                                     }, void 0, false, {
                                         fileName: "[project]/app/form/page.tsx",
-                                        lineNumber: 357,
+                                        lineNumber: 369,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 350,
+                                lineNumber: 362,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 348,
+                        lineNumber: 360,
                         columnNumber: 13
                     }, this),
                     status === 'error' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -549,7 +549,7 @@ function FormPage() {
                                 children: "❌ Processing failed"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 370,
+                                lineNumber: 382,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -557,7 +557,7 @@ function FormPage() {
                                 children: errorMessage
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 371,
+                                lineNumber: 383,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -566,29 +566,29 @@ function FormPage() {
                                 children: "Try Again"
                             }, void 0, false, {
                                 fileName: "[project]/app/form/page.tsx",
-                                lineNumber: 372,
+                                lineNumber: 384,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/app/form/page.tsx",
-                        lineNumber: 369,
+                        lineNumber: 381,
                         columnNumber: 13
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/app/form/page.tsx",
-                lineNumber: 209,
+                lineNumber: 210,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/app/form/page.tsx",
-            lineNumber: 208,
+            lineNumber: 209,
             columnNumber: 15
         }, this)
     }, void 0, false, {
         fileName: "[project]/app/form/page.tsx",
-        lineNumber: 205,
+        lineNumber: 206,
         columnNumber: 5
     }, this);
 }

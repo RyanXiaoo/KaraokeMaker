@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 interface FileInfo {
   name: string;
@@ -9,17 +10,21 @@ interface FileInfo {
 }
 
 type VolumeLevel = 'none' | 'low' | 'medium';
-type ProcessingStatus = 'idle' | 'processing' | 'success' | 'error';
+type ProcessingStatus = 'idle' | 'processing' | 'error';
 
 export default function FormPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  
   const [song, setSong] = useState('');
   const [artist, setArtist] = useState('');
   const [volume, setVolume] = useState<VolumeLevel>('low');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [fileInfo, setFileInfo] = useState<FileInfo | null>(null);
   const [status, setStatus] = useState<ProcessingStatus>('idle');
-  const [taskId, setTaskId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
+
+
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropZoneRef = useRef<HTMLDivElement>(null);
@@ -113,6 +118,8 @@ export default function FormPage() {
 
   // Create karaoke
   const createKaraoke = async () => {
+    console.log('createKaraoke function called'); // Debug log
+    
     if (!selectedFile) {
       alert('Please select an audio file');
       return;
@@ -128,67 +135,39 @@ export default function FormPage() {
       return;
     }
     
-    setStatus('processing');
+    console.log('All validations passed, generating task ID and redirecting...'); // Debug log
     
-    try {
-      const formData = new FormData();
-      formData.append('file', selectedFile);
-      formData.append('quality', mapVolumeToQuality(volume));
-      
-      const response = await fetch(`${API_BASE_URL}/upload`, {
-        method: 'POST',
-        body: formData
-      });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+    // Generate a task ID immediately and redirect
+    const taskId = crypto.randomUUID();
+    console.log('Generated task ID:', taskId); // Debug log
+    
+    // Redirect to loading page immediately with song and artist info
+    const redirectUrl = `/loading?taskId=${taskId}&fileName=${encodeURIComponent(selectedFile.name)}&song=${encodeURIComponent(song)}&artist=${encodeURIComponent(artist)}`;
+    console.log('Redirecting immediately to:', redirectUrl); // Debug log
+    router.push(redirectUrl);
+    
+    // Start background upload after redirect
+    setTimeout(async () => {
+      try {
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        formData.append('quality', mapVolumeToQuality(volume));
+        formData.append('task_id', taskId); // Send the pre-generated task ID
+        
+        console.log('Starting background upload with task ID:', taskId); // Debug log
+        
+        await fetch(`${API_BASE_URL}/upload`, {
+          method: 'POST',
+          body: formData
+        });
+        
+      } catch (error) {
+        console.error('Background upload error:', error);
       }
-      
-      const result = await response.json();
-      
-      if (result.status === 'completed') {
-        setTaskId(result.task_id);
-        setStatus('success');
-      } else if (result.status === 'failed') {
-        throw new Error(result.error || 'Processing failed');
-      } else {
-        throw new Error('Unexpected response status');
-      }
-      
-    } catch (error) {
-      console.error('Error creating karaoke:', error);
-      setErrorMessage(error instanceof Error ? error.message : 'Unknown error occurred');
-      setStatus('error');
-    }
+    }, 100); // Small delay to ensure redirect happens first
   };
 
-  // Download file
-  const downloadFile = async (trackType: 'instrumental' | 'vocals') => {
-    if (!taskId) return;
-    
-    try {
-      const response = await fetch(`${API_BASE_URL}/download/${taskId}/${trackType}`);
-      
-      if (!response.ok) {
-        throw new Error(`Download failed: ${response.status}`);
-      }
-      
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      
-      a.href = url;
-      a.download = `${taskId}_${trackType}.wav`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
-      
-    } catch (error) {
-      console.error('Download error:', error);
-      alert('Download failed. Please try again.');
-    }
-  };
+
 
   // Reset form
   const resetForm = () => {
@@ -197,7 +176,6 @@ export default function FormPage() {
     setSong('');
     setArtist('');
     setVolume('low');
-    setTaskId(null);
     setErrorMessage('');
   };
 
@@ -205,7 +183,7 @@ export default function FormPage() {
     <div className="font-inter bg-gradient-to-br from-orange-200 via-orange-100 to-orange-200 min-h-screen">
 
       {/* Main Content */}
-              <main className="flex items-center justify-center min-h-screen">
+      <main className="flex items-center justify-center min-h-screen">
         <div className="bg-white bg-opacity-90 backdrop-blur-sm rounded-3xl p-12 shadow-xl max-w-md w-full mx-4">
           
           {/* Song Input */}
@@ -263,7 +241,7 @@ export default function FormPage() {
           <div className="mb-8">
             <div 
               ref={dropZoneRef}
-              className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all duration-200 ${
+              className={`relative border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-orange-300 hover:bg-orange-50 transition-all duration-200 min-h-[160px] flex flex-col justify-center ${
                 fileInfo ? 'border-green-300 bg-green-50' : 'border-gray-300'
               }`}
               onDrop={handleDrop}
@@ -271,15 +249,45 @@ export default function FormPage() {
               onDragLeave={handleDragLeave}
               onClick={() => fileInputRef.current?.click()}
             >
+              {/* Always visible X button in top-right corner */}
+              {fileInfo && (
+                <button 
+                  type="button" 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    removeFile();
+                  }}
+                  className="absolute top-3 right-3 text-red-500 hover:text-red-700 font-bold text-2xl w-8 h-8 flex items-center justify-center hover:bg-red-100 rounded-full transition-colors duration-200 z-10"
+                >
+                  ×
+                </button>
+              )}
+
               <div className="text-gray-600 text-lg">
-                <span>{fileInfo ? `File selected: ${fileInfo.name}` : 'Drag and Drop file here or '}</span>
-                {!fileInfo && (
-                  <button type="button" className="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors duration-200">
-                    Browse
-                  </button>
+                {fileInfo ? (
+                  /* File Info Display */
+                  <div className="text-center">
+                    <div className="font-medium text-green-800 text-lg">{fileInfo.name}</div>
+                    <div className="text-sm text-green-600">{formatFileSize(fileInfo.size)}</div>
+                    <div className="text-xs text-gray-500 mt-1">Click to change file</div>
+                  </div>
+                ) : (
+                  /* Default upload prompt */
+                  <>
+                    <span>Drag and Drop file here or </span>
+                    <button 
+                      type="button" 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        fileInputRef.current?.click();
+                      }}
+                      className="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition-colors duration-200">
+                      Browse
+                    </button>
+                  </>
                 )}
               </div>
-              
+
               <input 
                 ref={fileInputRef}
                 type="file" 
@@ -288,25 +296,6 @@ export default function FormPage() {
                 onChange={handleFileInputChange}
               />
             </div>
-            
-            {/* File Info Display */}
-            {fileInfo && (
-              <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <div className="font-medium text-green-800">{fileInfo.name}</div>
-                    <div className="text-sm text-green-600">{formatFileSize(fileInfo.size)}</div>
-                  </div>
-                  <button 
-                    type="button" 
-                    onClick={removeFile}
-                    className="text-red-500 hover:text-red-700 font-bold text-xl"
-                  >
-                    ×
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Action Buttons */}
@@ -343,26 +332,7 @@ export default function FormPage() {
             </div>
           )}
 
-          {/* Success Status */}
-          {status === 'success' && (
-            <div className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-              <div className="text-green-800 font-medium mb-3">✅ Karaoke created successfully!</div>
-              <div className="space-y-2">
-                <button 
-                  onClick={() => downloadFile('instrumental')}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition-colors duration-200"
-                >
-                  Download Instrumental Track
-                </button>
-                <button 
-                  onClick={() => downloadFile('vocals')}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors duration-200"
-                >
-                  Download Vocals Track
-                </button>
-              </div>
-            </div>
-          )}
+
 
           {/* Error Status */}
           {status === 'error' && (

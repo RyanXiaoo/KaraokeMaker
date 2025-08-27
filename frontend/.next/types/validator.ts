@@ -36,16 +36,34 @@ type LayoutConfig<Route extends LayoutRoutes = LayoutRoutes> = {
 }
 
 
+// Validate ../../app/download/page.tsx
+{
+  const handler = {} as typeof import("../../app/download/page.js")
+  handler satisfies AppPageConfig<"/download">
+}
+
 // Validate ../../app/form/page.tsx
 {
   const handler = {} as typeof import("../../app/form/page.js")
   handler satisfies AppPageConfig<"/form">
 }
 
+// Validate ../../app/loading/page.tsx
+{
+  const handler = {} as typeof import("../../app/loading/page.js")
+  handler satisfies AppPageConfig<"/loading">
+}
+
 // Validate ../../app/page.tsx
 {
   const handler = {} as typeof import("../../app/page.js")
   handler satisfies AppPageConfig<"/">
+}
+
+// Validate ../../app/success/page.tsx
+{
+  const handler = {} as typeof import("../../app/success/page.js")
+  handler satisfies AppPageConfig<"/success">
 }
 
 

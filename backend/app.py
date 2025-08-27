@@ -99,8 +99,8 @@ def upload_file():
         if not allowed_file(file.filename):
             return jsonify({'error': 'File type not supported'}), 400
         
-        # Generate task ID and secure filename
-        task_id = str(uuid.uuid4())
+        # Use provided task ID or generate new one
+        task_id = request.form.get('task_id', str(uuid.uuid4()))
         filename = secure_filename(file.filename)
         
         # Save uploaded file
@@ -164,10 +164,12 @@ def upload_file():
 def get_processing_status(task_id):
     """Get the processing status of a task."""
     try:
-        # Since we process synchronously, just check if files exist
-        instrumental_path = file_handler.get_processed_file_path(task_id, 'instrumental')
-        vocals_path = file_handler.get_processed_file_path(task_id, 'vocals')
+        # Build file paths without checking existence yet
+        processed_dir = os.path.join(app.config['PROCESSED_FOLDER'], task_id)
+        instrumental_path = os.path.join(processed_dir, 'instrumental.wav')
+        vocals_path = os.path.join(processed_dir, 'vocals.wav')
         
+        # Check if processing is completed
         if os.path.exists(instrumental_path) and os.path.exists(vocals_path):
             response = {
                 'task_id': task_id,
@@ -177,12 +179,31 @@ def get_processing_status(task_id):
                 'technology': 'Ultimate Vocal Remover (UVR)'
             }
         else:
-            response = {
-                'task_id': task_id,
-                'status': 'not_found',
-                'progress': 0,
-                'message': 'Task not found or not yet processed'
-            }
+            # Check if upload file exists (indicates processing started)
+            try:
+                upload_path = file_handler.get_upload_path(task_id)
+                if os.path.exists(upload_path):
+                    response = {
+                        'task_id': task_id,
+                        'status': 'processing',
+                        'progress': 50,
+                        'message': 'AI model is separating vocals and instruments...',
+                        'technology': 'Ultimate Vocal Remover (UVR)'
+                    }
+                else:
+                    response = {
+                        'task_id': task_id,
+                        'status': 'not_found',
+                        'progress': 0,
+                        'message': 'Task not found'
+                    }
+            except FileNotFoundError:
+                response = {
+                    'task_id': task_id,
+                    'status': 'not_found',
+                    'progress': 0,
+                    'message': 'Task not found'
+                }
         
         return jsonify(response)
         

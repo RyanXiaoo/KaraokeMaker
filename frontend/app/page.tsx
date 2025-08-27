@@ -29,8 +29,6 @@ export default function Home() {
                     priority
                   />
                   
-                  {/* KM Letters */}
-                  <div className="text-6xl font-bold text-gray-700">KM</div>
                 </div>
               </div>
               
@@ -93,18 +91,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Format Support */}
-          <div className="text-center bg-white bg-opacity-40 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
-            <h3 className="text-2xl font-semibold text-gray-700 mb-4">Supports All Major Formats</h3>
-            <div className="flex flex-wrap justify-center gap-4 text-gray-600">
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">MP3</span>
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">WAV</span>
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">FLAC</span>
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">M4A</span>
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">AAC</span>
-              <span className="bg-orange-100 px-4 py-2 rounded-full font-medium">OGG</span>
-            </div>
-          </div>
         </div>
       </main>
     </div>

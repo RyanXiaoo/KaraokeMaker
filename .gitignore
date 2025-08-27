@@ -3,6 +3,7 @@
 # Audio files and processing directories
 uploads/
 processed/
+progress/
 temp/
 cache/
 
